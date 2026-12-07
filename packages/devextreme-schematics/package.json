@@ -21,6 +21,9 @@
     "src/*/files/**/*.ts"
   ],
   "schematics": "./src/collection.json",
+  "ng-add": {
+    "save": "devDependencies"
+  },
   "dependencies": {
     "@angular-devkit/core": "^21.2.23",
     "@angular-devkit/schematics": "^21.2.23",
