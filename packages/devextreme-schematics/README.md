@@ -1,6 +1,15 @@
 # DevExtreme Schematics
 DevExtreme Schematics are Angular workflow tools for applications created with [DevExtreme CLI](https://github.com/devexpress/DevExtreme-CLI). You can use these tools to add application views and layouts to your apps or to perform other tasks related to DevExtreme and the DevExtreme [Angular Application Template](https://devexpress.github.io/devextreme-angular-template). For more information on Angular Schematics, refer to the following topic: [Introduction to Angular Schematics](https://blog.angular.io/schematics-an-introduction-dc1dfbc2a2b2).
 
+## License
+
+DevExtreme requires a paid license for commercial use. For additional information on pricing and licensing terms, please visit the following links:
+
+* [Pricing](https://js.devexpress.com/buy)
+* [Licensing](https://js.devexpress.com/documentation/guide/common/licensing/)
+
+Explore DevExtreme at your own pace with our Free [30-Day Trial version](https://js.devexpress.com/Download/).
+
 ## Included Schematics
 
 This package includes the following schematics:
