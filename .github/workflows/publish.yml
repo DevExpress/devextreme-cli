@@ -69,6 +69,7 @@ jobs:
         run: pnpm set //npm.pkg.github.com/:_authToken='${NODE_AUTH_TOKEN}'
 
       - name: Publish devextreme-cli to GitHub Packages
+        if: false  # TEMP: 2.0.0 already published
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -83,6 +84,7 @@ jobs:
           pnpm publish "$github_package_tgz" --no-git-checks
 
       - name: Publish devextreme-schematics to GitHub Packages
+        if: false  # TEMP: 2.0.0 already published
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -113,6 +115,7 @@ jobs:
             tools/make-sbom/dist/devextreme-schematics.cdx.json
 
       - name: Publish devextreme-cli SBOM to GitHub Packages
+        if: false  # TEMP: 2.0.0 already published
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -124,6 +127,7 @@ jobs:
           pnpm publish --no-git-checks
 
       - name: Publish devextreme-schematics SBOM to GitHub Packages
+        if: false  # TEMP: 2.0.0 already published
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -168,6 +172,7 @@ jobs:
           path: package-schematics
 
       - name: Publish devextreme-cli
+        if: false  # TEMP: 2.0.0 already published
         run: |
           package_cli_tgz=$(ls package-cli/*.tgz)
           pnpm publish "$package_cli_tgz" --provenance --no-git-checks ${{ inputs['dry-run'] && '--dry-run' || '' }}
