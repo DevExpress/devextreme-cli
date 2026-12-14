@@ -16,7 +16,7 @@
   </div>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import AppFooter from "./components/app-footer.vue";
 import { sizes, subscribe, unsubscribe } from "./utils/media-query";
 import {
@@ -24,7 +24,8 @@ import {
   reactive,
   onMounted,
   onBeforeUnmount,
-  computed
+  computed<%=#isTypeScript%>,
+  defineComponent<%=/isTypeScript%>
 } from "vue";
 
 function getScreenSizeInfo() {
@@ -37,15 +38,15 @@ function getScreenSizeInfo() {
   };
 }
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   components: {
     AppFooter
   },
   setup() {
     const vm = getCurrentInstance();
 
-    const title = vm.proxy.$appInfo.title;
-    const screen = reactive({ getScreenSizeInfo: {} });
+    const title = vm<%=#isTypeScript%>!<%=/isTypeScript%>.proxy<%=#isTypeScript%>!<%=/isTypeScript%>.$appInfo.title;
+    const screen = reactive({ getScreenSizeInfo: {}<%=#isTypeScript%> as ReturnType<typeof getScreenSizeInfo><%=/isTypeScript%> });
     screen.getScreenSizeInfo = getScreenSizeInfo();
 
     function screenSizeChanged () {
@@ -70,7 +71,7 @@ export default {
       cssClasses
     };
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">

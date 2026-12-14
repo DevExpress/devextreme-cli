@@ -61,16 +61,17 @@
   </div>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import { CustomStore } from 'devextreme-vue/common/data';
 import DxDataGrid, {
   DxColumn,
   DxFilterRow,
   DxPager,
   DxPaging
-} from "devextreme-vue/data-grid";
+} from "devextreme-vue/data-grid";<%=#isTypeScript%>
+import { defineComponent } from 'vue';<%=/isTypeScript%>
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   setup() {
     const dataSourceConfig = {
       store: new CustomStore({
@@ -84,7 +85,7 @@ export default {
             return {
               data: result,
             };
-          } catch (err) {
+          } catch {
             throw new Error('Data Loading Error');
           }
         },
@@ -101,7 +102,7 @@ export default {
     DxPager,
     DxPaging
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 <style lang="scss">
 .dx-datagrid-filter-row {

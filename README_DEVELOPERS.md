@@ -39,6 +39,7 @@ pnpm run create-template -e angular
 pnpm run create-template -e react
 pnpm run create-template -e react-ts
 pnpm run create-template -e vue-v3
+pnpm run create-template -e vue-v3-ts
 ```
 
 ## Lint Applications
@@ -54,6 +55,7 @@ pnpm run lint-template -e angular
 pnpm run lint-template -e react
 pnpm run lint-template -e react-ts
 pnpm run lint-template -e vue-v3
+pnpm run lint-template -e vue-v3-ts
 ```
 
 ## Test Applications
@@ -69,6 +71,7 @@ pnpm run test-template -e angular
 pnpm run test-template -e react
 pnpm run test-template -e react-ts
 pnpm run test-template -e vue-v3
+pnpm run test-template -e vue-v3-ts
 ```
 
 ## Run Tests for Existing Test Applications
@@ -84,6 +87,7 @@ pnpm run test -t angular
 pnpm run test -t react
 pnpm run test -t react-ts
 pnpm run test -t vue-v3
+pnpm run test -t vue-v3-ts
 ```
 
 ## Replace etalon

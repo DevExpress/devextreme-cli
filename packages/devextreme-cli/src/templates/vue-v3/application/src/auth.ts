@@ -1,15 +1,17 @@
-const defaultUser = {
+<%=#isTypeScript%>import type { User } from './types';
+
+<%=/isTypeScript%>const defaultUser = {
   email: 'sandra@example.com',
   avatarUrl: 'https://js.devexpress.com/Demos/WidgetsGallery/JSDemos/images/employees/06.png'
 };
 
 export default {
-  _user: defaultUser,
+  _user: defaultUser<%=#isTypeScript%> as User | null<%=/isTypeScript%>,
   loggedIn() {
     return !!this._user;
   },
 
-  async logIn(email, password) {
+  async logIn(email<%=#isTypeScript%>: string<%=/isTypeScript%>, password<%=#isTypeScript%>: string<%=/isTypeScript%>) {
     try {
       // Send request
       console.log(email, password);
@@ -48,7 +50,7 @@ export default {
     }
   },
 
-  async resetPassword(email) {
+  async resetPassword(email<%=#isTypeScript%>: string<%=/isTypeScript%>) {
     try {
       // Send request
       console.log(email);
@@ -65,7 +67,7 @@ export default {
     }
   },
 
-  async changePassword(email, recoveryCode) {
+  async changePassword(email<%=#isTypeScript%>: string<%=/isTypeScript%>, recoveryCode<%=#isTypeScript%>: string<%=/isTypeScript%>) {
     try {
       // Send request
       console.log(email, recoveryCode);
@@ -82,7 +84,7 @@ export default {
     }
   },
 
-  async createAccount(email, password) {
+  async createAccount(email<%=#isTypeScript%>: string<%=/isTypeScript%>, password<%=#isTypeScript%>: string<%=/isTypeScript%>) {
     try {
       // Send request
       console.log(email, password);

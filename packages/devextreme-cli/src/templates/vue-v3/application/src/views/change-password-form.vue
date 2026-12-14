@@ -43,7 +43,7 @@
   </form>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import DxForm, {
   DxItem,
   DxLabel,
@@ -51,15 +51,16 @@ import DxForm, {
   DxButtonOptions,
   DxCustomRule,
   DxRequiredRule
-} from 'devextreme-vue/form';
+} from 'devextreme-vue/form';<%=#isTypeScript%>
+import type { ValidationCallbackData } from 'devextreme-vue/common';<%=/isTypeScript%>
 import DxLoadIndicator from 'devextreme-vue/load-indicator';
 import notify from 'devextreme/ui/notify';
 import { useRouter, useRoute } from 'vue-router';
-import { ref, reactive } from "vue";
+import { ref, reactive<%=#isTypeScript%>, defineComponent<%=/isTypeScript%> } from "vue";
 
 import auth from "../auth";
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
 components: {
     DxForm,
     DxItem,
@@ -80,7 +81,7 @@ components: {
       password:""
     });
 
-    recoveryCode.value = route.params.recoveryCode;
+    recoveryCode.value = route.params.recoveryCode<%=#isTypeScript%> as string<%=/isTypeScript%>;
 
     async function onSubmit() {
       const { password } = formData;
@@ -96,7 +97,7 @@ components: {
       }
     }
 
-    function confirmPassword (e) {
+    function confirmPassword (e<%=#isTypeScript%>: ValidationCallbackData<%=/isTypeScript%>) {
       return e.value === formData.password;
     }
 
@@ -107,7 +108,7 @@ components: {
       confirmPassword
     }
   }
-}
+}<%=#isTypeScript%>)<%=/isTypeScript%>
 </script>
 
 <style>

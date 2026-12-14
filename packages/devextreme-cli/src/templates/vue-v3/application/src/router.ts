@@ -7,11 +7,11 @@ import Tasks from "./views/tasks-page.vue";
 <%=/empty%>import defaultLayout from "./layouts/<%=layout%>.vue";
 import simpleLayout from "./layouts/single-card.vue";
 
-function loadView(view) {
+function loadView(view<%=#isTypeScript%>: string<%=/isTypeScript%>) {
   return () => import (/* webpackChunkName: "login" */ `./views/${view}.vue`)
 }
 
-const router = new createRouter({
+const router = createRouter({
   routes: [<%=#empty%>
     {
       path: "/",

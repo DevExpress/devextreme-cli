@@ -1,12 +1,13 @@
 // NOTE: All puppeteer devices: https://github.com/GoogleChrome/puppeteer/blob/master/lib/DeviceDescriptors.js
 const reactConfigs = require('./env.react');
 const nextjsConfigs = require('./env.nextjs');
+const vueConfigs = require('./env.vue-v3');
 
 exports.envs = [
     require('./env.angular'),
     ...Object.values(reactConfigs),
     ...Object.values(nextjsConfigs),
-    require('./env.vue-v3'),
+    ...Object.values(vueConfigs),
 ];
 
 exports.viewports = {

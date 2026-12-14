@@ -19,15 +19,16 @@
   </div>
 </template>
 
-<script>
-import DxTreeView from 'devextreme-vue/tree-view';
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
+import DxTreeView<%=#isTypeScript%>, { type DxTreeViewTypes }<%=/isTypeScript%> from 'devextreme-vue/tree-view';
 import { sizes } from '../utils/media-query';
 import navigation from '../app-navigation';
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch<%=#isTypeScript%>, defineComponent<%=/isTypeScript%> } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { themeService } from '../theme-service';
+import { themeService } from '../theme-service';<%=#isTypeScript%>
+import type { NavigationItem } from '../types';<%=/isTypeScript%>
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   props: {
     compactMode: Boolean
   },
@@ -36,28 +37,28 @@ export default {
     const router = useRouter();
 
     const isLargeScreen = sizes()['screen-large'];
-    const items = navigation.map((item) => {
+    const items = navigation.map((item<%=#isTypeScript%>: NavigationItem<%=/isTypeScript%>) => {
       if(item.path && !(/^\//.test(item.path))){
         item.path = `/${item.path}`;
       }
       return {...item, expanded: isLargeScreen}
     });
 
-    const treeViewRef = ref(null);
+    const treeViewRef = ref<%=#isTypeScript%><InstanceType<typeof DxTreeView> | null><%=/isTypeScript%>(null);
     const swatchClassName = ref('');
 
-    function forwardClick (...args) {
+    function forwardClick (...args<%=#isTypeScript%>: unknown[]<%=/isTypeScript%>) {
       context.emit("click", args);
     }
 
-    function handleItemClick(e) {
+    function handleItemClick(e<%=#isTypeScript%>: DxTreeViewTypes.ItemClickEvent<%=/isTypeScript%>) {
       if (!e.itemData.path || props.compactMode) {
         return;
       }
       router.push(e.itemData.path);
 
       const pointerEvent = e.event;
-      pointerEvent.stopPropagation();
+      pointerEvent<%=#isTypeScript%>?<%=/isTypeScript%>.stopPropagation();
     }
 
     function updateSelection () {
@@ -72,7 +73,7 @@ export default {
     onMounted(() => {
       updateSelection();
       if (props.compactMode) {
-        treeViewRef.value.instance.collapseAll();
+        treeViewRef.value<%=#isTypeScript%>!<%=/isTypeScript%>.instance.collapseAll();
       }
     });
 
@@ -96,7 +97,7 @@ export default {
       () => props.compactMode,
       () => {
         if (props.compactMode) {
-          treeViewRef.value.instance.collapseAll();
+          treeViewRef.value<%=#isTypeScript%>!<%=/isTypeScript%>.instance.collapseAll();
         } else {
           updateSelection();
         }
@@ -115,7 +116,7 @@ export default {
   components: {
     DxTreeView
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">

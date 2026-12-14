@@ -45,29 +45,29 @@
   </header>
 </template>
 
-<script>
-import DxButton from "devextreme-vue/button";
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
+import DxButton<%=#isTypeScript%>, { type DxButtonTypes }<%=/isTypeScript%> from "devextreme-vue/button";
 import DxToolbar, { DxItem } from "devextreme-vue/toolbar";
 import auth from "../auth";
 import { useRouter, useRoute } from 'vue-router';
-import { ref } from 'vue';
+import { ref<%=#isTypeScript%>, defineComponent, type PropType<%=/isTypeScript%> } from 'vue';
 
 import UserPanel from "./user-panel.vue";
 import ThemeSwitcher from './theme-switcher.vue';
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   props: {
     menuToggleEnabled: Boolean,
     title: String,
-    toggleMenuFunc: Function,
-    logOutFunc: Function
+    toggleMenuFunc: Function<%=#isTypeScript%> as PropType<(e: DxButtonTypes.ClickEvent) => void><%=/isTypeScript%>,
+    logOutFunc: Function<%=#isTypeScript%> as PropType<() => void><%=/isTypeScript%>
   },
   setup() {
     const router = useRouter();
     const route = useRoute();
 
     const email = ref("");
-    auth.getUser().then((e) => email.value = e.data.email);
+    auth.getUser().then((e) => email.value = e.data<%=#isTypeScript%>!<%=/isTypeScript%>.email);
 
     const userMenuItems = [{
       text: "Profile",
@@ -107,7 +107,7 @@ export default {
     DxItem,
     UserPanel
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">

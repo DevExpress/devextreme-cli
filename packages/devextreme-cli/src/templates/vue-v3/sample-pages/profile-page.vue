@@ -20,10 +20,11 @@
   </div>
 </template>
 
-<script>
-import DxForm from "devextreme-vue/form";
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
+import DxForm from "devextreme-vue/form";<%=#isTypeScript%>
+import { defineComponent } from 'vue';<%=/isTypeScript%>
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   props: {
     picture: String
   },
@@ -63,7 +64,7 @@ export default {
   components: {
     DxForm
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">

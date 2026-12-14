@@ -17,7 +17,7 @@
                 "description": "Skips sample view generation (default: false)"
             }, {
                 "name": "--template",
-                "description": "Create template with typescsript support. Specifies for React & Vue application"
+                "description": "Specifies the template type for React and Vue applications. Available values: typescript|javascript"
             }]
         }]
     }, {

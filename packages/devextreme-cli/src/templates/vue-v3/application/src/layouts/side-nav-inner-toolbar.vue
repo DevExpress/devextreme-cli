@@ -51,19 +51,20 @@
   </div>
 </template>
 
-<script>
-import DxButton from "devextreme-vue/button";
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
+import DxButton<%=#isTypeScript%>, { type DxButtonTypes }<%=/isTypeScript%> from "devextreme-vue/button";
 import DxDrawer from "devextreme-vue/drawer";
 import DxScrollView from "devextreme-vue/scroll-view";
 import DxToolbar, { DxItem } from "devextreme-vue/toolbar";
 
 import HeaderToolbar from "../components/header-toolbar.vue";
 import SideNavMenu from "../components/side-nav-menu.vue";
-import menuItems from "../app-navigation";
-import { ref, watch, computed } from 'vue';
+import menuItems from "../app-navigation";<%=#isTypeScript%>
+import type { DrawerOptions } from "../types";<%=/isTypeScript%>
+import { ref, watch, computed<%=#isTypeScript%>, defineComponent<%=/isTypeScript%> } from 'vue';
 import { useRoute } from 'vue-router';
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   props: {
     title: String,
     isXSmall: Boolean,
@@ -72,13 +73,13 @@ export default {
   setup(props) {
     const route = useRoute();
 
-    const scrollViewRef = ref(null);
+    const scrollViewRef = ref<%=#isTypeScript%><InstanceType<typeof DxScrollView> | null><%=/isTypeScript%>(null);
     const menuOpened = ref(props.isLarge);
     const menuTemporaryOpened = ref(false);
 
-    function toggleMenu (e) {
+    function toggleMenu (e<%=#isTypeScript%>: DxButtonTypes.ClickEvent<%=/isTypeScript%>) {
       const pointerEvent = e.event;
-      pointerEvent.stopPropagation();
+      pointerEvent<%=#isTypeScript%>?<%=/isTypeScript%>.stopPropagation();
       if (menuOpened.value) {
         menuTemporaryOpened.value = false;
       }
@@ -94,7 +95,7 @@ export default {
       menuOpened.value = true;
     }
 
-    const drawerOptions = computed(() => {
+    const drawerOptions = computed<%=#isTypeScript%><DrawerOptions><%=/isTypeScript%>(() => {
       const shaderEnabled = !props.isLarge;
 
       return {
@@ -127,7 +128,7 @@ export default {
           menuOpened.value = false;
           menuTemporaryOpened.value = false;
         }
-        scrollViewRef.value.instance.scrollTo(0);
+        scrollViewRef.value<%=#isTypeScript%>!<%=/isTypeScript%>.instance.scrollTo(0);
       }
     );
 
@@ -150,7 +151,7 @@ export default {
     HeaderToolbar,
     SideNavMenu
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">
