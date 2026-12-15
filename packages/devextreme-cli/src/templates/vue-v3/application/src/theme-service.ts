@@ -1,9 +1,11 @@
 import { ref } from 'vue';
 
-class ThemeService {
-  themes = ['light', 'dark']
+<%=#isTypeScript%>type Theme = 'light' | 'dark';
+
+<%=/isTypeScript%>class ThemeService {
+  themes<%=#isTypeScript%>: Theme[]<%=/isTypeScript%> = ['light', 'dark']
   themeClassNamePrefix = 'dx-swatch-';
-  currentTheme = ref('');
+  currentTheme = ref<%=#isTypeScript%><Theme><%=/isTypeScript%>('light');
   isDark = ref(false);
 
   constructor() {

@@ -18,7 +18,7 @@
 
 <script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import AppFooter from "./components/app-footer.vue";
-import { sizes, subscribe, unsubscribe } from "./utils/media-query";
+import { sizes, subscribe, unsubscribe<%=#isTypeScript%>, type ScreenSize<%=/isTypeScript%> } from "./utils/media-query";
 import {
   getCurrentInstance,
   reactive,
@@ -34,7 +34,7 @@ function getScreenSizeInfo() {
   return {
     isXSmall: screenSizes["screen-x-small"],
     isLarge: screenSizes["screen-large"],
-    cssClasses: Object.keys(screenSizes).filter(cl => screenSizes[cl])
+    cssClasses: <%=#isTypeScript%>(<%=/isTypeScript%>Object.keys(screenSizes)<%=#isTypeScript%> as ScreenSize[])<%=/isTypeScript%>.filter(cl => screenSizes[cl])
   };
 }
 

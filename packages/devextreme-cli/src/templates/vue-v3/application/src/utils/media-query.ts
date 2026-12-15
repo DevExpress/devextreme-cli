@@ -1,4 +1,6 @@
-<%=#isTypeScript%>type Handler = () => void;
+<%=#isTypeScript%>export type ScreenSize = 'screen-x-small' | 'screen-small' | 'screen-medium' | 'screen-large';
+
+type Handler = () => void;
 
 <%=/isTypeScript%>const Breakpoints = {
   XSmall: "(max-width: 599.99px)",
@@ -19,7 +21,7 @@ const largeMedia = window.matchMedia(Breakpoints.Large);
   });
 });
 
-export const sizes = ()<%=#isTypeScript%>: Record<string, boolean><%=/isTypeScript%> => {
+export const sizes = ()<%=#isTypeScript%>: Record<ScreenSize, boolean><%=/isTypeScript%> => {
   return {
     "screen-x-small": xSmallMedia.matches,
     "screen-small": smallMedia.matches,

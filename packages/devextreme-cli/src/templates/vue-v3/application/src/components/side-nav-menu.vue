@@ -51,8 +51,8 @@ export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
       context.emit("click", args);
     }
 
-    function handleItemClick(e<%=#isTypeScript%>: DxTreeViewTypes.ItemClickEvent<%=/isTypeScript%>) {
-      if (!e.itemData.path || props.compactMode) {
+    function handleItemClick(e<%=#isTypeScript%>: DxTreeViewTypes.ItemClickEvent<NavigationItem><%=/isTypeScript%>) {
+      if (!e.itemData<%=#isTypeScript%>?<%=/isTypeScript%>.path || props.compactMode) {
         return;
       }
       router.push(e.itemData.path);

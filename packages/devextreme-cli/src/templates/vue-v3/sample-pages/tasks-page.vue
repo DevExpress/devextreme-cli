@@ -69,7 +69,17 @@ import DxDataGrid, {
   DxPager,
   DxPaging
 } from "devextreme-vue/data-grid";<%=#isTypeScript%>
-import { defineComponent } from 'vue';<%=/isTypeScript%>
+import { defineComponent } from 'vue';
+
+interface Task {
+  id: number;
+  text: string;
+  status: string;
+  owner: string;
+  startDate: string;
+  dueDate: string;
+  priority: string;
+}<%=/isTypeScript%>
 
 export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   setup() {
@@ -80,7 +90,7 @@ export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
           try {
             const response = await fetch(`https://js.devexpress.com/Demos/RwaService/api/Employees/AllTasks`);
 
-            const result = await response.json();
+            const result<%=#isTypeScript%>: Task[]<%=/isTypeScript%> = await response.json();
 
             return {
               data: result,
