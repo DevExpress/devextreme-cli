@@ -80,7 +80,7 @@ jobs:
           mv "$package_dir/package/package.json.tmp" "$package_dir/package/package.json"
           github_package_tgz="$package_dir/github-package.tgz"
           tar -czf "$github_package_tgz" -C "$package_dir" package
-          pnpm publish "$github_package_tgz" --no-git-checks
+          bash .github/scripts/publish-if-missing.sh "$github_package_tgz" --no-git-checks
 
       - name: Publish devextreme-schematics to GitHub Packages
         env:
@@ -94,7 +94,7 @@ jobs:
           mv "$package_dir/package/package.json.tmp" "$package_dir/package/package.json"
           github_package_tgz="$package_dir/github-package.tgz"
           tar -czf "$github_package_tgz" -C "$package_dir" package
-          pnpm publish "$github_package_tgz" --no-git-checks
+          bash .github/scripts/publish-if-missing.sh "$github_package_tgz" --no-git-checks
 
       - name: Build SBOMs
         env:
@@ -120,8 +120,7 @@ jobs:
           mkdir -p tools/make-sbom/pack/devextreme-cli
           cp tools/make-sbom/dist/devextreme-cli.cdx.json tools/make-sbom/pack/devextreme-cli
           jq -n --arg v "$version" '{name:"@devexpress/devextreme-cli-sbom",version:$v,publishConfig:{registry:"https://npm.pkg.github.com"}}' > tools/make-sbom/pack/devextreme-cli/package.json
-          cd tools/make-sbom/pack/devextreme-cli
-          pnpm publish --no-git-checks
+          bash .github/scripts/publish-if-missing.sh tools/make-sbom/pack/devextreme-cli --no-git-checks
 
       - name: Publish devextreme-schematics SBOM to GitHub Packages
         env:
@@ -131,8 +130,7 @@ jobs:
           mkdir -p tools/make-sbom/pack/devextreme-schematics
           cp tools/make-sbom/dist/devextreme-schematics.cdx.json tools/make-sbom/pack/devextreme-schematics
           jq -n --arg v "$version" '{name:"@devexpress/devextreme-schematics-sbom",version:$v,publishConfig:{registry:"https://npm.pkg.github.com"}}' > tools/make-sbom/pack/devextreme-schematics/package.json
-          cd tools/make-sbom/pack/devextreme-schematics
-          pnpm publish --no-git-checks
+          bash .github/scripts/publish-if-missing.sh tools/make-sbom/pack/devextreme-schematics --no-git-checks
 
   publish:
     name: Publish NPM packages
@@ -170,9 +168,9 @@ jobs:
       - name: Publish devextreme-cli
         run: |
           package_cli_tgz=$(ls package-cli/*.tgz)
-          pnpm publish "$package_cli_tgz" --provenance --no-git-checks ${{ inputs['dry-run'] && '--dry-run' || '' }}
+          bash .github/scripts/publish-if-missing.sh "$package_cli_tgz" --provenance --no-git-checks ${{ inputs['dry-run'] && '--dry-run' || '' }}
 
       - name: Publish devextreme-schematics
         run: |
           package_schematics_tgz=$(ls package-schematics/*.tgz)
-          pnpm publish "$package_schematics_tgz" --provenance --no-git-checks ${{ inputs['dry-run'] && '--dry-run' || '' }}
+          bash .github/scripts/publish-if-missing.sh "$package_schematics_tgz" --provenance --no-git-checks ${{ inputs['dry-run'] && '--dry-run' || '' }}
