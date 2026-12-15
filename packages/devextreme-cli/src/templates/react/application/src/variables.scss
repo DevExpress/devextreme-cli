@@ -15,7 +15,7 @@
   --base-bg: #{$base-bg};
   --base-bg-darken-5: #{color.adjust($base-bg, $lightness: -5%)};
   --base-accent:  #{map.get($theme, 'base-accent')};
-  --base-text-color-alpha-7: #{rgba($base-text-color, color.channel($base-text-color, 'alpha') * 0.7)};
+  --base-text-color-alpha-7: #{color.scale($base-text-color, $alpha: -30%)};
 }
 
 :root {
