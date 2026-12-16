@@ -35,7 +35,7 @@
   </form>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import DxForm, {
   DxItem,
   DxLabel,
@@ -46,14 +46,14 @@ import DxForm, {
 } from 'devextreme-vue/form';
 import DxLoadIndicator from 'devextreme-vue/load-indicator';
 import notify from 'devextreme/ui/notify';
-import { ref, reactive } from 'vue';
+import { ref, reactive<%=#isTypeScript%>, defineComponent<%=/isTypeScript%> } from 'vue';
 import { useRouter } from 'vue-router';
 
 import auth from "../auth";
 
 const notificationText = 'We\'ve sent a link to reset your password. Check your inbox.';
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   components: {
     DxForm,
     DxItem,
@@ -93,7 +93,7 @@ export default {
       onSubmit
     }
   }
-}
+}<%=#isTypeScript%>)<%=/isTypeScript%>
 </script>
 
 <style lang="scss">

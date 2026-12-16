@@ -7,7 +7,7 @@
   />
 </template>
 
-<script setup>
+<script setup<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import { DxButton } from 'devextreme-vue/button';
 import { themeService } from '../theme-service';
 

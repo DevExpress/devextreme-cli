@@ -16,15 +16,16 @@
   </div>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import AppFooter from "./components/app-footer.vue";
-import { sizes, subscribe, unsubscribe } from "./utils/media-query";
+import { sizes, subscribe, unsubscribe<%=#isTypeScript%>, type ScreenSize<%=/isTypeScript%> } from "./utils/media-query";
 import {
   getCurrentInstance,
   reactive,
   onMounted,
   onBeforeUnmount,
-  computed
+  computed<%=#isTypeScript%>,
+  defineComponent<%=/isTypeScript%>
 } from "vue";
 
 function getScreenSizeInfo() {
@@ -33,19 +34,19 @@ function getScreenSizeInfo() {
   return {
     isXSmall: screenSizes["screen-x-small"],
     isLarge: screenSizes["screen-large"],
-    cssClasses: Object.keys(screenSizes).filter(cl => screenSizes[cl])
+    cssClasses: <%=#isTypeScript%>(<%=/isTypeScript%>Object.keys(screenSizes)<%=#isTypeScript%> as ScreenSize[])<%=/isTypeScript%>.filter(cl => screenSizes[cl])
   };
 }
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   components: {
     AppFooter
   },
   setup() {
     const vm = getCurrentInstance();
 
-    const title = vm.proxy.$appInfo.title;
-    const screen = reactive({ getScreenSizeInfo: {} });
+    const title = vm<%=#isTypeScript%>!<%=/isTypeScript%>.proxy<%=#isTypeScript%>!<%=/isTypeScript%>.$appInfo.title;
+    const screen = reactive({ getScreenSizeInfo: {}<%=#isTypeScript%> as ReturnType<typeof getScreenSizeInfo><%=/isTypeScript%> });
     screen.getScreenSizeInfo = getScreenSizeInfo();
 
     function screenSizeChanged () {
@@ -70,7 +71,7 @@ export default {
       cssClasses
     };
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">

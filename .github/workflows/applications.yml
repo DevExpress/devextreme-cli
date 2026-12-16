@@ -20,6 +20,7 @@ jobs:
         APPROACH:
           - angular
           - vue-v3
+          - vue-v3-ts
           - react
           - react-ts
           - react-swc

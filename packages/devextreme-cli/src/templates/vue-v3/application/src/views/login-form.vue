@@ -55,7 +55,7 @@
   </form>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import DxLoadIndicator from "devextreme-vue/load-indicator";
 import DxForm, {
   DxItem,
@@ -70,10 +70,10 @@ import notify from 'devextreme/ui/notify';
 
 import auth from "../auth";
 
-import { reactive, ref } from 'vue';
+import { reactive, ref<%=#isTypeScript%>, defineComponent<%=/isTypeScript%> } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   setup() {
     const route = useRoute();
     const router = useRouter();
@@ -96,7 +96,7 @@ export default {
         loading.value = false;
         notify(result.message, "error", 2000);
       } else {
-        router.push(route.query.redirect || "/home");
+        router.push(route.query.redirect<%=#isTypeScript%> as string<%=/isTypeScript%> || "/home");
       }
     }
 
@@ -118,7 +118,7 @@ export default {
     DxButtonOptions,
     DxButton
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">
