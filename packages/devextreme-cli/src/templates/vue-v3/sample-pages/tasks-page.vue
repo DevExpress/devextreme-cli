@@ -61,16 +61,27 @@
   </div>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import { CustomStore } from 'devextreme-vue/common/data';
 import DxDataGrid, {
   DxColumn,
   DxFilterRow,
   DxPager,
   DxPaging
-} from "devextreme-vue/data-grid";
+} from "devextreme-vue/data-grid";<%=#isTypeScript%>
+import { defineComponent } from 'vue';
 
-export default {
+interface Task {
+  id: number;
+  text: string;
+  status: string;
+  owner: string;
+  startDate: string;
+  dueDate: string;
+  priority: string;
+}<%=/isTypeScript%>
+
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   setup() {
     const dataSourceConfig = {
       store: new CustomStore({
@@ -79,12 +90,12 @@ export default {
           try {
             const response = await fetch(`https://js.devexpress.com/Demos/RwaService/api/Employees/AllTasks`);
 
-            const result = await response.json();
+            const result<%=#isTypeScript%>: Task[]<%=/isTypeScript%> = await response.json();
 
             return {
               data: result,
             };
-          } catch (err) {
+          } catch {
             throw new Error('Data Loading Error');
           }
         },
@@ -101,7 +112,7 @@ export default {
     DxPager,
     DxPaging
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 <style lang="scss">
 .dx-datagrid-filter-row {

@@ -25,10 +25,11 @@
   </div>
 </template>
 
-<script>
-import { DxDropDownButton, DxList } from 'devextreme-vue';
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
+import { DxDropDownButton, DxList } from 'devextreme-vue';<%=#isTypeScript%>
+import { defineComponent } from 'vue';<%=/isTypeScript%>
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   props: {
     menuItems: Array,
     menuMode: String,
@@ -37,7 +38,7 @@ export default {
     DxDropDownButton,
     DxList,
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 <style lang="scss">
 .app .header-toolbar .user-panel .user-button.dx-dropdownbutton img.dx-icon {

@@ -1,14 +1,20 @@
 {
   "name": "devextreme-schematics",
-  "version": "1.19.0",
+  "version": "2.0.0",
   "description": "DevExtreme schematics",
+  "keywords": [
+    "devextreme",
+    "devexpress",
+    "angular",
+    "schematics"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "lint": "eslint ./",
     "test": "pnpm run lint && pnpm run build && vitest run"
   },
   "author": "Developer Express Inc.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN README.md",
   "repository": {
     "type": "git",
     "url": "https://github.com/DevExpress/devextreme-cli/tree/master/packages/devextreme-schematics"
@@ -21,6 +27,9 @@
     "src/*/files/**/*.ts"
   ],
   "schematics": "./src/collection.json",
+  "ng-add": {
+    "save": "devDependencies"
+  },
   "dependencies": {
     "@angular-devkit/core": "^21.2.23",
     "@angular-devkit/schematics": "^21.2.23",
@@ -30,14 +39,14 @@
     "semver": "^7.8.5"
   },
   "devDependencies": {
-    "@types/node": "20.19.43",
+    "@types/node": "catalog:",
     "@types/picomatch": "^4.0.3",
     "@types/semver": "^7.7.1",
-    "@typescript-eslint/eslint-plugin": "^8.63.0",
-    "@typescript-eslint/parser": "^8.63.0",
-    "eslint": "^9.39.4",    
+    "@typescript-eslint/eslint-plugin": "catalog:",
+    "@typescript-eslint/parser": "catalog:",
+    "eslint": "catalog:",
     "rxjs": "^7.8.2",
     "typescript": "~5.6.3",
-    "vitest": "^5.0.5"
+    "vitest": "catalog:"
   }
 }

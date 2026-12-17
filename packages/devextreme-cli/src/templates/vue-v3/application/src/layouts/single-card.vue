@@ -10,13 +10,13 @@
   </dx-scroll-view>
 </template>
 
-<script>
+<script<%=#isTypeScript%> lang="ts"<%=/isTypeScript%>>
 import DxScrollView from "devextreme-vue/scroll-view";
 
 import { useRoute } from 'vue-router';
-import { watch, ref } from 'vue';
+import { watch, ref<%=#isTypeScript%>, defineComponent<%=/isTypeScript%> } from 'vue';
 
-export default {
+export default <%=#isTypeScript%>defineComponent(<%=/isTypeScript%>{
   components: {
     DxScrollView
   },
@@ -24,7 +24,7 @@ export default {
     const route = useRoute();
 
     const title = ref(route.meta.title);
-    const description = ref("");
+    const description = ref<%=#isTypeScript%><string | undefined><%=/isTypeScript%>("");
 
     watch(() => route.path,
      () => {
@@ -37,7 +37,7 @@ export default {
       description
     }
   }
-};
+}<%=#isTypeScript%>)<%=/isTypeScript%>;
 </script>
 
 <style lang="scss">

@@ -7,11 +7,7 @@ import Tasks from "./views/tasks-page.vue";
 <%=/empty%>import defaultLayout from "./layouts/<%=layout%>.vue";
 import simpleLayout from "./layouts/single-card.vue";
 
-function loadView(view) {
-  return () => import (/* webpackChunkName: "login" */ `./views/${view}.vue`)
-}
-
-const router = new createRouter({
+const router = createRouter({
   routes: [<%=#empty%>
     {
       path: "/",
@@ -54,7 +50,7 @@ const router = new createRouter({
         layout: simpleLayout,
         title: "Sign In"
       },
-      component: loadView("login-form")
+      component: () => import("./views/login-form.vue")
     },
     {
       path: "/reset-password",
@@ -65,7 +61,7 @@ const router = new createRouter({
         title: "Reset Password",
         description: "Please enter the email address that you used to register, and we will send you a link to reset your password via Email."
       },
-      component: loadView("reset-password-form")
+      component: () => import("./views/reset-password-form.vue")
     },
     {
       path: "/create-account",
@@ -75,7 +71,7 @@ const router = new createRouter({
         layout: simpleLayout,
         title: "Sign Up"
       },
-      component: loadView("create-account-form"),
+      component: () => import("./views/create-account-form.vue"),
     },
     {
       path: "/change-password/:recoveryCode",
@@ -85,7 +81,7 @@ const router = new createRouter({
         layout: simpleLayout,
         title: "Change Password"
       },
-      component: loadView("change-password-form")
+      component: () => import("./views/change-password-form.vue")
     },<%=^empty%>
     {
       path: "/",

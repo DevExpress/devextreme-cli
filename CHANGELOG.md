@@ -1,3 +1,8 @@
+## v2.0.0
+
+- `ng add devextreme-schematics` now saves `devextreme-schematics` to `devDependencies`.
+- Updated dependencies and applied security fixes.
+
 ## v1.19.0
 
 - Added support for Angular 21.

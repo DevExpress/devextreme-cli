@@ -2,7 +2,7 @@
   "applicationEngine": "vue",
   "vue": {
     "version": 3,
-    "template": "javascript"
+    "template": "<%=#isTypeScript%>typescript<%=/isTypeScript%><%=^isTypeScript%>javascript<%=/isTypeScript%>"
   },
   "build": {
       "commands": [

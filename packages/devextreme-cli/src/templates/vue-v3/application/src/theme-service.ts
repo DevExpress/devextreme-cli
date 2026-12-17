@@ -1,16 +1,18 @@
 import { ref } from 'vue';
 
-class ThemeService {
-  themes = ['light', 'dark']
+<%=#isTypeScript%>type Theme = 'light' | 'dark';
+
+<%=/isTypeScript%>class ThemeService {
+  themes<%=#isTypeScript%>: Theme[]<%=/isTypeScript%> = ['light', 'dark']
   themeClassNamePrefix = 'dx-swatch-';
-  currentTheme = ref('');
+  currentTheme = ref<%=#isTypeScript%><Theme><%=/isTypeScript%>('light');
   isDark = ref(false);
 
   constructor() {
-    if (!document.getElementById('app').className.includes(this.themeClassNamePrefix)) {
+    if (!document.getElementById('app')<%=#isTypeScript%>!<%=/isTypeScript%>.className.includes(this.themeClassNamePrefix)) {
       this.currentTheme.value = this.themes[0];
 
-      document.getElementById('app').classList.add(this.themeClassNamePrefix + this.currentTheme.value);
+      document.getElementById('app')<%=#isTypeScript%>!<%=/isTypeScript%>.classList.add(this.themeClassNamePrefix + this.currentTheme.value);
     }
   }
 
@@ -20,7 +22,7 @@ class ThemeService {
 
     this.currentTheme.value =  this.themes[prevTheme === this.themes[0] ? 1 : 0];
 
-    document.getElementById('app').classList.replace(
+    document.getElementById('app')<%=#isTypeScript%>!<%=/isTypeScript%>.classList.replace(
       this.themeClassNamePrefix + prevTheme,
       this.themeClassNamePrefix + this.currentTheme.value
     );
@@ -29,7 +31,7 @@ class ThemeService {
     const additionalClassNamePostfix = isCurrentThemeDark ? '-' + prevTheme : '';
     const additionalClassName = `${additionalClassNamePrefix}${additionalClassNamePostfix}`
 
-    document.getElementById('app')
+    document.getElementById('app')<%=#isTypeScript%>!<%=/isTypeScript%>
       .querySelector(`.${additionalClassName}`)?.classList
       .replace(additionalClassName, additionalClassNamePrefix + (isCurrentThemeDark ? '' : '-dark'));
 
