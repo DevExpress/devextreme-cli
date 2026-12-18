@@ -1,3 +1,11 @@
+## v2.1.0
+
+- Added support for DevExtreme v26.2. Updated DevExtreme version to `26.2.3`.
+- Angular applications are now created zoneless. `add-layout` adds `zone.js` only to applications that use zone-based change detection.
+- Added the `--template=typescript|javascript` option to `new vue-app`.
+- Replaced the deprecated Sass `color.alpha()` function in application templates.
+- Updated dependencies and applied security fixes.
+
 ## v2.0.0
 
 - `ng add devextreme-schematics` now saves `devextreme-schematics` to `devDependencies`.
