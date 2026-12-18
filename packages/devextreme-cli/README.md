@@ -16,7 +16,7 @@ If you want to report a bug, request a feature, or ask a question, submit an [is
 
 ## Software Bill of Materials (SBOM)
 
-[Download the SBOM file for this package](https://sbom.devexpress.com/npm/devextreme-cli/2.0.1)
+[Download the SBOM file for this package](https://sbom.devexpress.com/npm/devextreme-cli/2.1.0)
 
 Refer to the following help topic for additional information: [Software Bill of Materials (SBOM) for DevExpress .NET assemblies/NuGet packages, JavaScript, VCL and other redistributable artifacts](https://www.devexpress.com/go/DevExpress_Security_SBOM.aspx).
 
