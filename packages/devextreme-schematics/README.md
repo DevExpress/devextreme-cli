@@ -56,3 +56,11 @@ If the CLI fails to find TypeScript, it skips inline template migration and disp
    - You can also manually link TypeScript to your global node_modules if needed.
 
 If errors persist, review resolution attempt information in the warning output and check your npm/node installation paths.
+
+## Software Bill of Materials (SBOM)
+
+[Download the SBOM file for this package](https://sbom.devexpress.com/npm/devextreme-schematics/2.1.0)
+
+Refer to the following help topic for additional information: [Software Bill of Materials (SBOM) for DevExpress .NET assemblies/NuGet packages, JavaScript, VCL and other redistributable artifacts](https://www.devexpress.com/go/DevExpress_Security_SBOM.aspx).
+
+See Also: [Information Security](https://www.devexpress.com/support/information-security.xml) | [Security - What You Need to Know](https://docs.devexpress.com/GeneralInformation/403365/security/security)
