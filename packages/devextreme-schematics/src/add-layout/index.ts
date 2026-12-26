@@ -22,8 +22,6 @@ import { strings } from '@angular-devkit/core';
 
 import { join, basename } from 'path';
 
-import { coerce } from 'semver';
-
 import {
   getApplicationPath,
   getSourceRootPath,
@@ -66,7 +64,7 @@ import { insertImport } from '@schematics/angular/utility/ast-utils';
 import { getWorkspace } from '@schematics/angular/utility/workspace';
 import { Change } from '@schematics/angular/utility/change';
 
-import { isAngularVersionHigherThan } from '../utility/angular-version';
+import { getMajorVersion, isAngularVersionHigherThan } from '../utility/angular-version';
 import { isZonelessApp } from '../utility/zone';
 import { NodePackageInstallTask, RunSchematicTask } from '@angular-devkit/schematics/tasks';
 
@@ -278,8 +276,8 @@ function getCdkVersion(angularCoreVersion: string = '') {
     return 'next';
   }
 
-  const version = coerce(angularCoreVersion);
-  return version ? `^${version.major}.0.0` : 'latest';
+  const major = getMajorVersion(angularCoreVersion);
+  return major !== null ? `^${major}.0.0` : 'latest';
 }
 
 function addPackagesToDependency(zoneless: boolean) {
