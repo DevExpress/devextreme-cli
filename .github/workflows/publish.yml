@@ -43,6 +43,13 @@ jobs:
       - name: Build devextreme-schematics
         run: pnpm --filter devextreme-schematics run build
 
+      - name: Add SBOM links to READMEs
+        uses: DevExpress/github-actions/add-sbom-readme-links@release
+        with:
+          packages: |
+            devextreme-cli=packages/devextreme-cli/README.md
+            devextreme-schematics=packages/devextreme-schematics/README.md
+
       - name: Pack packages
         run: |
           package_cli_tgz="$(pnpm --filter devextreme-cli pack --json | jq -er 'if type=="array" then .[0].filename else .filename end')"
