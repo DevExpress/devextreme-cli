@@ -1,3 +1,7 @@
+## v2.1.1
+
+- Updated dependencies and applied security fixes.
+
 ## v2.1.0
 
 - Added support for DevExtreme v26.2. Updated DevExtreme version to `26.2.3`.
