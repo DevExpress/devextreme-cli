@@ -8,7 +8,7 @@ allowBuilds:
   spawn-sync: true
 
 catalog:
-  eslint: ^10.14.0
+  eslint: ^10.15.0
   "@typescript-eslint/parser": ^8.63.0
   "@typescript-eslint/eslint-plugin": ^8.63.0
   vitest: ^5.0.5
