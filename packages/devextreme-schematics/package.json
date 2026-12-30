@@ -31,10 +31,10 @@
     "save": "devDependencies"
   },
   "dependencies": {
-    "@angular-devkit/core": "^21.2.23",
-    "@angular-devkit/schematics": "^21.2.23",
-    "@schematics/angular": "^21.2.23",
-    "parse5": "^8.0.0",
+    "@angular-devkit/core": "^21.2.26",
+    "@angular-devkit/schematics": "^21.2.26",
+    "@schematics/angular": "^21.2.26",
+    "parse5": "^8.1.1",
     "picomatch": "^4.0.5"
   },
   "devDependencies": {
